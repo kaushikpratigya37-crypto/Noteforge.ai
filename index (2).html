@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteForge AI - Ultimate Meeting Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --fire-orange: #FF4500;
+            --fire-red: #DC143C;
+            --fire-yellow: #FFD700;
+            --fire-dark: #8B0000;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Fire Background */
+        .fire-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse at top left, rgba(220, 20, 60, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(255, 69, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%),
+                linear-gradient(180deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%);
+            animation: bgPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        /* FALLING ANGAAR BALLS */
+        .angaar-ball-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .angaar-ball {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--fire-yellow), var(--fire-orange), var(--fire-red));
+            box-shadow:
+                0 0 20px var(--fire-orange),
+                0 0 40px var(--fire-red),
+                0 0 60px var(--fire-yellow),
+                inset 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: fallAndBounce linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes fallAndBounce {
+            0% {
+                transform: translateY(-100px) translateX(0) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.9;
+            }
+
+            70% {
+                transform: translateY(100vh) translateX(var(--drift)) scale(1.2);
+                opacity: 0.9;
+            }
+
+            85% {
+                transform: translateY(95vh) translateX(var(--drift)) scale(0.9);
+            }
+
+            100% {
+                transform: translateY(100vh) translateX(var(--drift)) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .angaar-ball::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 200%;
+            top: -100%;
+            left: 0;
+            background: linear-gradient(to bottom, transparent, var(--fire-orange), transparent);
+            opacity: 0.3;
+            filter: blur(10px);
+        }
+
+        /* HOVER FIRE BALLS EFFECT */
+        .fire-hover-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .hover-fireball {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--fire-yellow), var(--fire-orange), var(--fire-red));
+            box-shadow:
+                0 0 10px var(--fire-orange),
+                0 0 20px var(--fire-red);
+            pointer-events: none;
+            animation: hoverFloat 1.5s ease-out forwards;
+        }
+
+        @keyframes hoverFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ANGAARI HOVER EFFECTS */
+        .angaar-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .angaar-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.8), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            border-radius: 50%;
+        }
+
+        .angaar-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .angaar-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow:
+                0 0 30px rgba(255, 69, 0, 0.8),
+                0 0 60px rgba(255, 69, 0, 0.5),
+                0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .angaar-card {
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .angaar-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--fire-orange), var(--fire-yellow), var(--fire-red), var(--fire-orange));
+            background-size: 400%;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            animation: fireFlow 8s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes fireFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .angaar-card:hover::before {
+            opacity: 1;
+        }
+
+        .angaar-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow:
+                0 20px 60px rgba(255, 69, 0, 0.6),
+                0 0 80px rgba(255, 215, 0, 0.4),
+                inset 0 0 30px rgba(255, 69, 0, 0.1);
+        }
+
+        .fire-glow-text {
+            text-shadow:
+                0 0 10px rgba(255, 69, 0, 0.8),
+                0 0 20px rgba(255, 69, 0, 0.6),
+                0 0 30px rgba(255, 69, 0, 0.4),
+                0 0 40px rgba(255, 215, 0, 0.3);
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+
+            0%,
+            100% {
+                text-shadow:
+                    0 0 10px rgba(255, 69, 0, 0.8),
+                    0 0 20px rgba(255, 69, 0, 0.6),
+                    0 0 30px rgba(255, 69, 0, 0.4);
+            }
+
+            50% {
+                text-shadow:
+                    0 0 20px rgba(255, 69, 0, 1),
+                    0 0 40px rgba(255, 69, 0, 0.8),
+                    0 0 60px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--fire-orange);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(255, 69, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            filter: drop-shadow(0 0 10px rgba(255, 69, 0, 0.5));
+            transition: all 0.3s;
+        }
+
+        .logo:hover {
+            filter: drop-shadow(0 0 20px rgba(255, 69, 0, 1));
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--fire-orange), var(--fire-yellow));
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--fire-orange);
+            text-shadow: 0 0 10px rgba(255, 69, 0, 0.8);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Authentication Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-container {
+            background: var(--card-bg);
+            border: 2px solid var(--fire-orange);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 0 60px rgba(255, 69, 0, 0.5);
+            animation: modalSlideIn 0.5s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid rgba(255, 69, 0, 0.3);
+            color: #fff;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            border-color: var(--fire-orange);
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.6);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--fire-orange);
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--darker-bg);
+            border: 2px solid rgba(255, 69, 0, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--fire-orange);
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            animation: fadeInUp 1s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--fire-orange) 50%, var(--fire-yellow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            animation: heroGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 20px rgba(255, 69, 0, 0.3));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 69, 0, 0.6));
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #aaa;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Dashboard with Tabs */
+        .dashboard-container {
+            background: var(--card-bg);
+            border: 2px solid var(--fire-orange);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 0 60px rgba(255, 69, 0, 0.4);
+            margin-top: 3rem;
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid rgba(255, 69, 0, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .dashboard-tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid rgba(255, 69, 0, 0.3);
+            color: #fff;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .dashboard-tab.active {
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            border-color: var(--fire-orange);
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        .dashboard-tab:hover:not(.active) {
+            border-color: var(--fire-orange);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--darker-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--fire-orange);
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 69, 0, 0.5);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Mobile Responsive */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--fire-orange);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: scale(1.2) rotate(90deg);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 2px solid var(--fire-orange);
+            padding: 2rem;
+            transition: right 0.3s;
+            z-index: 2000;
+            overflow-y: auto;
+            box-shadow: -10px 0 50px rgba(255, 69, 0, 0.5);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        /* Loading */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 6px solid rgba(255, 69, 0, 0.2);
+            border-top: 6px solid var(--fire-orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 69, 0, 1);
+        }
+
+        /* Privacy Badge */
+        .privacy-badge {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: var(--card-bg);
+            border: 2px solid var(--fire-orange);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--fire-orange);
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+            color: #fff;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--fire-orange);
+            border: 2px solid var(--fire-orange);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 250px;
+            background: var(--darker-bg);
+            border: 2px solid var(--fire-orange);
+            border-radius: 15px;
+            padding: 1.5rem;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.5);
+            border-color: var(--fire-yellow);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: var(--darker-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--fire-orange);
+        }
+
+        .result-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--fire-orange);
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.3);
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .priority-high {
+            background: var(--fire-red);
+            color: #fff;
+        }
+
+        .priority-medium {
+            background: var(--fire-orange);
+            color: #fff;
+        }
+
+        .priority-low {
+            background: var(--fire-yellow);
+            color: #000;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: all 0.5s;
+        }
+
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .integration-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 69, 0, 0.2);
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .integration-item:hover {
+            border-color: var(--fire-orange);
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 69, 0, 0.4);
+        }
+
+        .integration-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .security-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 69, 0, 0.3);
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .security-item:hover {
+            border-color: var(--fire-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 69, 0, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 4rem 1rem;
+            }
+
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+
+            .dashboard-tab {
+                min-width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-container {
+                padding: 1.5rem;
+            }
+
+            .privacy-badge {
+                bottom: auto;
+                top: 5rem;
+                font-size: 0.8rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Fire Background -->
+    <div class="fire-bg"></div>
+
+    <!-- Falling Angaar Balls Container -->
+    <div class="angaar-ball-container" id="angaarBallContainer"></div>
+
+    <!-- Hover Fire Balls Container -->
+    <div class="fire-hover-container" id="fireHoverContainer"></div>
+
+    <!-- Privacy Badge -->
+    <div class="privacy-badge">
+        <i class="fas fa-shield-alt"></i>
+        <span>100% Private & Secure</span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+        <p style="color: var(--fire-orange); font-size: 1.2rem; font-family: 'Orbitron', sans-serif; margin-top: 1rem;">
+            AI PROCESSING YOUR NOTES...
+        </p>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-fire" style="font-size: 3rem; color: var(--fire-orange); margin-bottom: 1rem;"></i>
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2rem; margin-bottom: 0.5rem;">Welcome to
+                    NoteForge AI</h2>
+                <p style="color: #aaa;">Secure Access Portal</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">LOGIN</button>
+                <button class="auth-tab" onclick="switchAuthTab('signup')">SIGN UP</button>
+            </div>
+
+            <div id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button class="btn btn-primary angaar-btn" style="width: 100%; margin-top: 1rem;"
+                    onclick="handleLogin()">
+                    <i class="fas fa-sign-in-alt"></i> LOGIN
+                </button>
+            </div>
+
+            <div id="signupForm" class="auth-form" style="display: none;">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create password" required>
+                </div>
+                <button class="btn btn-primary angaar-btn" style="width: 100%; margin-top: 1rem;"
+                    onclick="handleSignup()">
+                    <i class="fas fa-user-plus"></i> CREATE ACCOUNT
+                </button>
+            </div>
+
+            <button onclick="closeAuthModal()"
+                style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--fire-orange); font-size: 1.5rem; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                NoteForge AI
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#integrations" class="nav-link">Integrations</a>
+                <a href="#security" class="nav-link">Security</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <button class="btn btn-primary angaar-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;"
+                    onclick="openAuthModal()">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button
+            style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--fire-orange); font-size: 2rem; cursor: pointer;"
+            onclick="toggleMobileMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem;">
+            <a href="#home" class="nav-link" onclick="toggleMobileMenu()">Home</a>
+            <a href="#features" class="nav-link" onclick="toggleMobileMenu()">Features</a>
+            <a href="#integrations" class="nav-link" onclick="toggleMobileMenu()">Integrations</a>
+            <a href="#security" class="nav-link" onclick="toggleMobileMenu()">Security</a>
+            <a href="#dashboard" class="nav-link" onclick="toggleMobileMenu()">Dashboard</a>
+            <button class="btn btn-primary angaar-btn" onclick="openAuthModal(); toggleMobileMenu();">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="fire-glow-text">IGNITE YOUR PRODUCTIVITY</h1>
+            <p style="font-size: clamp(1.2rem, 3vw, 1.8rem); margin-bottom: 2rem; color: #ccc; font-weight: 500;">
+                AI-Powered Meeting Intelligence | Smart Analysis | Instant Organization
+            </p>
+            <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-check-circle" style="color: var(--fire-orange);"></i>
+                    <span>Instant AI Analysis</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-check-circle" style="color: var(--fire-orange);"></i>
+                    <span>Smart Extraction</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-check-circle" style="color: var(--fire-orange);"></i>
+                    <span>100% Secure</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#dashboard" class="btn btn-primary angaar-btn">
+                    <i class="fas fa-rocket"></i> Try Now Free
+                </a>
+                <button class="btn btn-secondary angaar-btn">
+                    <i class="fas fa-play"></i> Watch Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <h2 class="section-title fire-glow-text">POWERFUL FEATURES</h2>
+        <p class="section-subtitle">Everything you need for perfect meeting management</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+            <div class="feature-card angaar-card">
+                <div
+                    style="font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">AI Analysis</h3>
+                <p style="color: #bbb; line-height: 1.8; font-size: 1.1rem;">Advanced AI automatically extracts action
+                    items, decisions, and insights with high accuracy.</p>
+            </div>
+
+            <div class="feature-card angaar-card">
+                <div
+                    style="font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Secure & Private</h3>
+                <p style="color: #bbb; line-height: 1.8; font-size: 1.1rem;">Your data is encrypted and stored securely.
+                    We never share your information.</p>
+            </div>
+
+            <div class="feature-card angaar-card">
+                <div
+                    style="font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Lightning Fast</h3>
+                <p style="color: #bbb; line-height: 1.8; font-size: 1.1rem;">Get results in seconds with our optimized
+                    AI processing pipeline.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="section" id="integrations">
+        <h2 class="section-title fire-glow-text">SEAMLESS INTEGRATIONS</h2>
+        <p class="section-subtitle">Connect with your favorite tools and platforms</p>
+
+        <div class="integration-grid">
+            <div class="integration-item angaar-card">
+                <div class="integration-icon"><i class="fab fa-google"></i></div>
+                <h4>Google Meet</h4>
+            </div>
+            <div class="integration-item angaar-card">
+                <div class="integration-icon"><i class="fab fa-microsoft"></i></div>
+                <h4>Microsoft Teams</h4>
+            </div>
+            <div class="integration-item angaar-card">
+                <div class="integration-icon"><i class="fas fa-video"></i></div>
+                <h4>Zoom</h4>
+            </div>
+            <div class="integration-item angaar-card">
+                <div class="integration-icon"><i class="fab fa-slack"></i></div>
+                <h4>Slack</h4>
+            </div>
+            <div class="integration-item angaar-card">
+                <div class="integration-icon"><i class="fab fa-trello"></i></div>
+                <h4>Trello</h4>
+            </div>
+            <div class="integration-item angaar-card">
+                <div class="integration-icon"><i class="fab fa-jira"></i></div>
+                <h4>Jira</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="section" id="security"
+        style="background: rgba(26, 26, 26, 0.3); border-radius: 30px; padding: 5rem 2rem;">
+        <h2 class="section-title fire-glow-text">ENTERPRISE-GRADE SECURITY</h2>
+        <p class="section-subtitle">Your data is protected with military-grade encryption</p>
+
+        <div class="security-grid">
+            <div class="security-item angaar-card">
+                <div style="font-size: 3rem; color: var(--fire-orange); margin-bottom: 1rem;">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">AES-256 Encryption</h4>
+                <p style="color: #888;">Bank-level encryption for all your data</p>
+            </div>
+            <div class="security-item angaar-card">
+                <div style="font-size: 3rem; color: var(--fire-orange); margin-bottom: 1rem;">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">SOC 2 Certified</h4>
+                <p style="color: #888;">Industry-standard security compliance</p>
+            </div>
+            <div class="security-item angaar-card">
+                <div style="font-size: 3rem; color: var(--fire-orange); margin-bottom: 1rem;">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">GDPR Compliant</h4>
+                <p style="color: #888;">Full European data protection</p>
+            </div>
+            <div class="security-item angaar-card">
+                <div style="font-size: 3rem; color: var(--fire-orange); margin-bottom: 1rem;">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Zero-Knowledge</h4>
+                <p style="color: #888;">We can't see your data, ever</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="section" id="dashboard">
+        <h2 class="section-title fire-glow-text">INTERACTIVE DASHBOARD</h2>
+        <p class="section-subtitle">Experience the power of AI-driven meeting intelligence</p>
+
+        <div class="dashboard-container">
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab active" onclick="switchDashboardTab('analyze')">
+                    <i class="fas fa-magic"></i> AI Analyze
+                </button>
+                <button class="dashboard-tab" onclick="switchDashboardTab('results')">
+                    <i class="fas fa-chart-bar"></i> Results
+                </button>
+                <button class="dashboard-tab" onclick="switchDashboardTab('history')">
+                    <i class="fas fa-history"></i> History
+                </button>
+            </div>
+
+            <div class="tab-content active" id="analyzeTab">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; font-family: 'Orbitron', sans-serif;">
+                    <i class="fas fa-pen"></i> Paste Your Meeting Notes
+                </h3>
+                <textarea id="meetingNotes" placeholder="Paste your meeting transcript or notes here...
+
+Example:
+- John will follow up with the client by Friday regarding the project proposal
+- We decided to use React and Node.js for the new dashboard application  
+- Sarah needs urgent review of Q3 budget and send approval by EOD tomorrow
+- Next team standup meeting scheduled for Tuesday at 10 AM
+- Mark suggested implementing automated testing for better quality"></textarea>
+
+                <button class="btn btn-primary angaar-btn" style="width: 100%; margin-top: 1.5rem; padding: 1.3rem;"
+                    onclick="analyzeNotes()">
+                    <i class="fas fa-magic"></i> ANALYZE WITH AI
+                </button>
+            </div>
+
+            <div class="tab-content" id="resultsTab">
+                <div id="resultsContainer">
+                    <div style="text-align: center; padding: 3rem; color: #888;">
+                        <i class="fas fa-inbox" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>No analysis yet. Analyze your notes to see results here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="historyTab">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; font-family: 'Orbitron', sans-serif;">
+                    <i class="fas fa-history"></i> Meeting History
+                </h3>
+                <div id="historyContainer">
+                    <div style="text-align: center; padding: 3rem; color: #888;">
+                        <i class="fas fa-inbox" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>No meeting history yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // ========================================
+        // FALLING ANGAAR BALLS ANIMATION
+        // ========================================
+        function createAngaarBall() {
+            const container = document.getElementById('angaarBallContainer');
+            const ball = document.createElement('div');
+            ball.className = 'angaar-ball';
+
+            const size = Math.random() * 40 + 20;
+            ball.style.width = size + 'px';
+            ball.style.height = size + 'px';
+            ball.style.left = Math.random() * 100 + '%';
+
+            const drift = (Math.random() - 0.5) * 200;
+            ball.style.setProperty('--drift', drift + 'px');
+
+            const duration = Math.random() * 3 + 4;
+            ball.style.animationDuration = duration + 's';
+            ball.style.animationDelay = Math.random() * 2 + 's';
+
+            container.appendChild(ball);
+
+            setTimeout(() => {
+                ball.remove();
+            }, (duration + 2) * 1000);
+        }
+
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => createAngaarBall(), i * 800);
+        }
+
+        setInterval(() => {
+            createAngaarBall();
+        }, 1500);
+
+        // ========================================
+        // HOVER FIRE BALLS EFFECT
+        // ========================================
+        document.addEventListener('mousemove', function (e) {
+            if (Math.random() > 0.9) { // 10% chance
+                createHoverFireball(e.clientX, e.clientY);
+            }
+        });
+
+        function createHoverFireball(x, y) {
+            const container = document.getElementById('fireHoverContainer');
+            const fireball = document.createElement('div');
+            fireball.className = 'hover-fireball';
+
+            fireball.style.left = x + 'px';
+            fireball.style.top = y + 'px';
+
+            const dx = (Math.random() - 0.5) * 100;
+            const dy = (Math.random() - 0.5) * 100 - 50;
+
+            fireball.style.setProperty('--dx', dx + 'px');
+            fireball.style.setProperty('--dy', dy + 'px');
+
+            container.appendChild(fireball);
+
+            setTimeout(() => {
+                fireball.remove();
+            }, 1500);
+        }
+
+        // ========================================
+        // AUTH FUNCTIONS
+        // ========================================
+        function openAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (tab === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('signupForm').style.display = 'none';
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('signupForm').style.display = 'block';
+            }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('isLoggedIn', 'true');
+
+            closeAuthModal();
+            alert('✅ Login Successful! Welcome to NoteForge AI!');
+
+            document.querySelector('.nav-links button').innerHTML = '<i class="fas fa-user"></i> ' + email.split('@')[0];
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+
+            if (!name || !email || !password) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('isLoggedIn', 'true');
+
+            closeAuthModal();
+            alert('✅ Account Created Successfully!');
+
+            document.querySelector('.nav-links button').innerHTML = '<i class="fas fa-user"></i> ' + name;
+        }
+
+        window.addEventListener('load', () => {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                const userName = localStorage.getItem('userName') || localStorage.getItem('userEmail').split('@')[0];
+                document.querySelector('.nav-links button').innerHTML = '<i class="fas fa-user"></i> ' + userName;
+            }
+        });
+
+        // ========================================
+        // NAVIGATION
+        // ========================================
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        function switchDashboardTab(tab) {
+            document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ========================================
+        // AI ANALYSIS - WORKING VERSION
+        // ========================================
+        async function analyzeNotes() {
+            const notesText = document.getElementById('meetingNotes').value.trim();
+
+            if (!notesText) {
+                alert('⚠️ Please paste your meeting notes first!');
+                return;
+            }
+
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                alert('🔒 Please login to use AI analysis!');
+                openAuthModal();
+                return;
+            }
+
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            setTimeout(() => {
+                try {
+                    const results = parseNotesLocally(notesText);
+                    displayResults(results);
+                    saveToHistory(notesText, results);
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                } catch (error) {
+                    console.error('Error:', error);
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                    alert('❌ Error processing notes. Please try again!');
+                }
+            }, 2000);
+        }
+        async function analyzeNotes() {
+            const notesText = document.getElementById('meetingNotes').value.trim();
+
+            if (!notesText) {
+                alert('⚠️ Please paste your meeting notes first!');
+                return;
+            }
+
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                alert('🔒 Please login to use AI analysis!');
+                openAuthModal();
+                return;
+            }
+
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            try {
+                const response = await fetch('http://localhost:5000/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ notes: notesText })
+                });
+
+                const data = await response.json();
+
+                // Example: parse AI response to categories
+                const results = parseAIResponse(data.aiText);
+                displayResults(results);
+                saveToHistory(notesText, results);
+
+            } catch (error) {
+                console.error(error);
+                alert('❌ Error processing notes. Please try again!');
+            } finally {
+                document.getElementById('loadingOverlay').classList.remove('active');
+            }
+        }
+
+        function extractAssignee(text) {
+            const names = text.match(/\b[A-Z][a-z]+\b/g);
+            if (names && names.length > 0) {
+                const commonWords = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+                    'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                    'September', 'October', 'November', 'December'];
+                const realNames = names.filter(name => !commonWords.includes(name));
+                if (realNames.length > 0) {
+                    return realNames[0];
+                }
+            }
+            return 'Team';
+        }
+
+        function determinePriority(text) {
+            const lower = text.toLowerCase();
+            if (lower.includes('urgent') || lower.includes('asap') || lower.includes('critical') ||
+                lower.includes('immediately') || lower.includes('emergency')) {
+                return 'high';
+            } else if (lower.includes('important') || lower.includes('priority') || lower.includes('soon')) {
+                return 'high';
+            } else if (lower.includes('eventually') || lower.includes('when possible') ||
+                lower.includes('low priority') || lower.includes('nice to have')) {
+                return 'low';
+            }
+            return 'medium';
+        }
+
+        function displayResults(results) {
+            switchDashboardTab('results');
+
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = `
+                <div class="stats-grid" style="margin-bottom: 2rem;">
+                    <div class="stat-card angaar-card">
+                        <div class="stat-number">${results.actionItems.length}</div>
+                        <div style="color: #aaa; margin-top: 0.5rem;">Action Items</div>
+                    </div>
+                    <div class="stat-card angaar-card">
+                        <div class="stat-number">${results.decisions.length}</div>
+                        <div style="color: #aaa; margin-top: 0.5rem;">Key Decisions</div>
+                    </div>
+                    <div class="stat-card angaar-card">
+                        <div class="stat-number">${results.nextSteps.length}</div>
+                        <div style="color: #aaa; margin-top: 0.5rem;">Next Steps</div>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h4 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--fire-orange);">
+                            <i class="fas fa-tasks"></i> Action Items
+                        </h4>
+                        ${results.actionItems.length > 0 ? results.actionItems.map(item => `
+                            <div class="result-item">
+                                <p style="margin-bottom: 0.8rem;">${item.text}</p>
+                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                                    <span class="priority-badge priority-${item.priority}">
+                                        ${item.priority.toUpperCase()}
+                                    </span>
+                                    <span style="color: #888; font-size: 0.9rem;">
+                                        <i class="fas fa-user"></i> ${item.assignee}
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('') : '<p style="color: #888; text-align: center;">No action items found</p>'}
+                    </div>
+
+                    <div class="result-card">
+                        <h4 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--fire-yellow);">
+                            <i class="fas fa-balance-scale"></i> Key Decisions
+                        </h4>
+                        ${results.decisions.length > 0 ? results.decisions.map(item => `
+                            <div class="result-item">
+                                <p>${item.text}</p>
+                            </div>
+                        `).join('') : '<p style="color: #888; text-align: center;">No decisions found</p>'}
+                    </div>
+
+                    <div class="result-card">
+                        <h4 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #00ff00;">
+                            <i class="fas fa-forward"></i> Next Steps
+                        </h4>
+                        ${results.nextSteps.length > 0 ? results.nextSteps.map(item => `
+                            <div class="result-item">
+                                <p>${item.text}</p>
+                            </div>
+                        `).join('') : '<p style="color: #888; text-align: center;">No next steps found</p>'}
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-primary angaar-btn" onclick="exportResults()">
+                        <i class="fas fa-download"></i> EXPORT RESULTS
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('resultsTab').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function saveToHistory(notes, results) {
+            const history = JSON.parse(localStorage.getItem('meetingHistory') || '[]');
+            history.unshift({
+                id: Date.now(),
+                date: new Date().toISOString(),
+                notes: notes.substring(0, 200) + (notes.length > 200 ? '...' : ''),
+                results: results
+            });
+            localStorage.setItem('meetingHistory', JSON.stringify(history.slice(0, 20)));
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const history = JSON.parse(localStorage.getItem('meetingHistory') || '[]');
+            const container = document.getElementById('historyContainer');
+
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #888;">
+                        <i class="fas fa-inbox" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>No meeting history yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = history.map(meeting => `
+                <div class="result-item" style="cursor: pointer; margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                        <span style="color: var(--fire-orange); font-size: 0.9rem;">
+                            <i class="fas fa-calendar"></i> ${new Date(meeting.date).toLocaleString()}
+                        </span>
+                    </div>
+                    <p style="color: #ccc; margin-bottom: 0.8rem;">${meeting.notes}</p>
+                    <div style="display: flex; gap: 1rem; font-size: 0.9rem; color: #888;">
+                        <span><i class="fas fa-tasks"></i> ${meeting.results.actionItems.length} Actions</span>
+                        <span><i class="fas fa-balance-scale"></i> ${meeting.results.decisions.length} Decisions</span>
+                        <span><i class="fas fa-forward"></i> ${meeting.results.nextSteps.length} Steps</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportResults() {
+            const container = document.getElementById('resultsContainer');
+            const text = container.innerText;
+
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `noteforge-export-${Date.now()}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        updateHistoryDisplay();
+    </script>
+</body>
+
+</html>
