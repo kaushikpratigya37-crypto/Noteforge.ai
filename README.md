@@ -1,56 +1,78 @@
 <div align="center">
 
-<h1>⚡ NoteForge AI</h1>
+<br>
+
+<h1>✦ NoteForge AI ✦</h1>
 
 <p>
-  <b>✨ Turn ideas into intelligent notes.</b>
+  <i>your thoughts, beautifully forged.</i> ☁️
 </p>
 
 <p>
-  <i>An AI-powered note-making experience designed to capture, organize<br>
-  and transform thoughts into something meaningful.</i>
+  <sub>
+    A thoughtful little space where scattered ideas<br>
+    become clear, organized & meaningful notes.
+  </sub>
 </p>
 
 <br>
 
-<p>
-  <img src="https://img.shields.io/badge/AI--POWERED-8B5CF6?style=for-the-badge&logo=openai&logoColor=white">
-  <img src="https://img.shields.io/badge/SMART%20NOTES-6366F1?style=for-the-badge&logo=notion&logoColor=white">
-  <img src="https://img.shields.io/badge/PRODUCTIVITY-06B6D4?style=for-the-badge&logo=target&logoColor=white">
-</p>
+<p>─────────────── ୨୧ ───────────────</p>
 
 <br>
 
 <table>
 <tr>
 
-<td align="center" width="33%">
+<td align="center" width="50%">
 
-<h3>🧠 Think</h3>
+<h3>☁️ Capture</h3>
 
-Capture your ideas,<br>
-thoughts & information<br>
-without losing the flow.
-
-</td>
-
-<td align="center" width="33%">
-
-<h3>⚡ Forge</h3>
-
-Transform raw thoughts<br>
-into structured,<br>
-meaningful notes.
+<p>
+  Save your thoughts,<br>
+  ideas & little sparks<br>
+  before they disappear. ✧
+</p>
 
 </td>
 
-<td align="center" width="33%">
+<td align="center" width="50%">
 
-<h3>🚀 Create</h3>
+<h3>🪄 Transform</h3>
 
-Organize knowledge<br>
-and turn notes into<br>
-actionable ideas.
+<p>
+  Let AI help turn<br>
+  raw thoughts into<br>
+  beautiful notes. ✦
+</p>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="50%">
+
+<h3>𐙚 Organize</h3>
+
+<p>
+  Keep everything neat,<br>
+  simple & easy to find.<br>
+  No more messy thoughts. ♡
+</p>
+
+</td>
+
+<td align="center" width="50%">
+
+<h3>✦ Create</h3>
+
+<p>
+  Turn everyday ideas<br>
+  into something worth<br>
+  keeping. 🌷
+</p>
 
 </td>
 
@@ -59,67 +81,49 @@ actionable ideas.
 
 <br>
 
-<h2>✨ What Makes It Special?</h2>
-
-<table>
-<tr>
-<td align="left">
-
-🤖 <b>AI Assistance</b> — Make note-taking smarter.
+<p>─────────────── ⋆｡°✩ ───────────────</p>
 
 <br>
 
-📝 <b>Smart Note Creation</b> — Capture ideas effortlessly.
-
-<br>
-
-🔍 <b>Easy Organization</b> — Keep everything structured.
-
-<br>
-
-💡 <b>Idea Transformation</b> — Turn thoughts into useful content.
-
-<br>
-
-🎨 <b>Clean & Modern UI</b> — Simple, focused and distraction-free.
-
-</td>
-</tr>
-</table>
-
-<br>
-
-<h2>🛠️ Tech Stack</h2>
+<h2>୨୧ Why NoteForge?</h2>
 
 <p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+  ✦ Intelligent note assistance<br>
+  ✦ Clean & calming interface<br>
+  ✦ Simple organization<br>
+  ✦ Focused productivity<br>
+  ✦ Designed for ideas that matter
 </p>
 
 <br>
 
-<p>
-  ╭──────────────────────────────────────────╮
-</p>
+<h2>♡ Crafted With</h2>
 
 <p>
-  <b>💭 Your thoughts are powerful.</b><br>
-  <b>⚡ Give them a place to become ideas.</b>
-</p>
-
-<p>
-  <i>NoteForge AI — Think it. Forge it. Create it.</i> ✨
-</p>
-
-<p>
-  ╰──────────────────────────────────────────╯
+  <img src="https://img.shields.io/badge/HTML5-f8d7da?style=flat-square&logo=html5&logoColor=9b5c62">
+  <img src="https://img.shields.io/badge/CSS3-ddebf7?style=flat-square&logo=css3&logoColor=527a9e">
+  <img src="https://img.shields.io/badge/JavaScript-f9edcc?style=flat-square&logo=javascript&logoColor=8a7638">
 </p>
 
 <br>
 
+<div>
+
 <p>
-  🌐 <b>Explore • Create • Organize • Inspire</b> 🌐
+  <b>“A quiet place for loud ideas.”</b>
+</p>
+
+<p>
+  <i>NoteForge AI ♡</i>
 </p>
 
 </div>
+
+<br>
+
+<p>
+  ☁︎ <i>think softly · write freely · create beautifully</i> ☁︎
+</p>
+
+</div>
+
